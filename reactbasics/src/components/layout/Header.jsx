@@ -31,6 +31,9 @@ function Header() {
               <li>
                 <Link to="/company" className='nav-link'>Company</Link>
               </li>
+              <li>
+                <Link to="/students" className='nav-link'>Students</Link>
+              </li>
             </ul>
           </div>
           

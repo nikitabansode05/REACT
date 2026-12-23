@@ -8,6 +8,7 @@ import GoodBye from "../GoodBye";
 import Hello from "../Hello";
 import Register from "../Register";
 import CompanyChange from "../CompanyChange";
+import StudentList from "../team/StudentList";
 
 const Routing=()=>{
     return(
@@ -21,6 +22,7 @@ const Routing=()=>{
           <Route path="/goodbye" element={<GoodBye/>}/>
           <Route path="/register" element={<Register/>}/>
           <Route path="/company" element={<CompanyChange/>} />
+          <Route path="/students" element={<StudentList />} />
         </Routes>
         </div>
     );

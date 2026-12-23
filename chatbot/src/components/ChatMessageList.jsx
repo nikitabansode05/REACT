@@ -1,8 +1,6 @@
 import { useState } from "react";
 import ChatMessage from "./ChatMessage";
 
-
-
 const ChatMessageList=()=>{
     const [messages,setMessages]=useState([{message:"hii" , sender:"user",id:crypto.randomUUID()},
                                        {message:"hello", sender:"bot",id:crypto.randomUUID()},
