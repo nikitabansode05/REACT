@@ -9,37 +9,14 @@ interface User{
 }
 
 function Register(){
-    const[user,setUser]=useState<User[]>([]);
+    const[users,setUsers]=useState<User[]>([]);
+    const[user,setUser]=useState<User>({name:"",mobileNo:0,city:"",pincode:0,password:""});
 
-    // useEffect(()=>{
-    //     async function fetchUsers(){
-    //        const response=await fetch("http://localhost:5007/api/users")
-    //        const data:User[]=await response.json();
-    //        setUsers(data);
-    //     }
-    //     fetchUsers();
-    // },[])
-
-    // const handleRegister =async (e:React.FormEvent) =>{
-    //     e.PreventDefault();
-    //     try{
-    //         const response= await fetch("http://localhost:5007/api/users",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(user)});
-    //         setUsers(prevUsers=>[...prevUsers,user]);        
-    //     }catch(err){
-    //         alert("Cant register");
-    //     }
-    // }
-     useEffect(() => {
+    useEffect(() => {
         const fetchUsers = async () => {
-            try {
-                setLoading(true);
-                const response = await fetch("http://localhost:5000/api/users");
-                if (!response.ok) {throw new Error("Failed to fetch users");}
+                const response = await fetch("http://localhost:5007/api/users");
                 const data: User[] = await response.json();
-                setUser(data);
-            }
-            catch (err) {setError("Unable to fetch users");}
-            finally {setLoading(false);}
+                setUsers(data);
         };
         fetchUsers();
     }, []);
@@ -49,18 +26,14 @@ function Register(){
     const handleRegister = async (e: React.FormEvent) => {
         e.preventDefault();
         try {
-            const response = await fetch("http://localhost:5000/api/users",{
+            const response = await fetch("http://localhost:5007/api/users",{
                     method: "POST",
                     headers: {"Content-Type": "application/json"},
                     body: JSON.stringify(user)
                 }
             );
-            if (!response.ok) {throw new Error("Registration failed");}
             // Add newly registered user to state
             setUsers(prevUsers => [...prevUsers, user]);
-            // Clear form
-            setUser({name: "",password: ""});
-            alert("User registered successfully!");
         }
         catch (err) {alert("Unable to register user");}
     };
@@ -77,21 +50,18 @@ function Register(){
         <p>Pincode:</p>
         <input type="number" value={user.pincode} onChange={(e)=>setUser({...user,pincode:e.target.value})}/>
         <p>Password:</p>
-        <input type="password" value={user.password} onChange={(e)=>setUser({...user,password:e.target.value})}/>
+        <input type="password" value={user.password} onChange={(e)=>setUser({...user,password:e.target.value})}/><br/>
         <button type="submit">Register</button>
      </form>
+     <br/>
      <hr />
+     <br/>
     <h2>Registerd User</h2>
-    {user.map((u,index)=>(
-        <div key={index}>
+    {users.map((u)=>(
+        <div>
             <p>Name:{u.name}</p>
         </div>
-    ))} 
-       {/* <p>Name:</p><input type="text" />
-       <p>Mobile No:</p><input type="number"/>
-       <p>City:</p><input type="text" />
-       <p>PinCode:</p><input type="number"/>
-       <p>Password:</p><input type="password" /> */}
+    ))}
        </div>
     )
 
